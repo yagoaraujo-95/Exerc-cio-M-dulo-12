@@ -1,0 +1,120 @@
+
+/* Paleta */
+:root {
+  --primary: #0d6efd;
+  --secondary: #f8f9fa;
+  --accent: #ff8800;
+  --text-dark: #212529;
+  --text-light: #ffffff;
+}
+
+/* Fundo da página */
+body {
+  background-color:  #f8f9fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #212529;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  background-color: #2f7bed !important;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand,
+.navbar-nav .nav-link,
+.navbar i {
+  color:  #ffffff !important;
+}
+
+.navbar i {
+  margin-left: 10px;
+  color:  #ff8800!important;
+}
+
+/* Card do formulário */
+.card {
+  border: none;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Título */
+.card-body h3 {
+  text-align: center;
+  color: #0d6efd;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 6px rgba(13, 110, 253, 0.3);
+}
+
+/* Checkbox */
+.form-check-label {
+  font-size: 0.9rem;
+  color:  #212529;
+}
+
+/* Botão */
+.btn-primary {
+  background-color:#0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Botão */
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Botão */
+.btn-primary {
+  background-color:#0d6efd;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Botão de destaque (Buscar) */
+.btn-accent {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-accent:hover {
+  background-color: #e67700; /* laranja mais escuro */
+  transform: translateY(-2px);
+}
+
+body {
+  background: linear-gradient(135deg, #0d6efd 0%, #f8f9fa 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #212529;
+}

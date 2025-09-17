@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro Entregador</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+             <a class="navbar-brand" href="#">LogExpress</a>
+            <i class="fas fa-truck fa-2x text-primary"></i>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+    </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                </li>
+                <li class="nav-item dropdown">
+                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                     Opções
+                    </a>
+                <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Ação</a></li>
+            <li><a class="dropdown-item" href="#">Outra ação</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Outra coisa aqui</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Sua encomenda chega voando!</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="Procurar">
+        <input class="form-control me-2" type="Procurar" placeholder="Procurar" aria-label="Procurar"/>
+        <button class="btn btn-accent" type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h3>Entre em contato</h3>
+            <form id="formCadastro">
+              <label class="form-label" for="nome">Seu nome:</label>
+              <input class="form-control" type="text" id="nome" />
+
+              <label for="email" class="form-label">Seu E-mail:</label>
+              <input id="email" type="email" class="form-control">
+
+              <label for="telefone" class="form-label">Telefone</label>
+              <input type="tel" class="form-control" id="telefone" placeholder="Digite seu telefone">
+
+              <label for="mensagem" class="form-label">Sua mensagem:</label>
+              <textarea id="mensagem" class="form-control"></textarea>
+
+              <div class="form-check form-switch my-3">
+                <input class="form-check-input" type="checkbox" id="aceito-termos">
+                <label class="form-check-label" for="aceito-termos">Li e concordo com os termos do site</label>
+                <p>Fazemos entregas rápidas e seguras, sempre buscando cumprir o prazo; porém, em caso de imprevistos
+                como trânsito ou clima, pode haver pequenos atrasos, e você será informado.
+                </p>
+              </div>
+
+              <!-- botão -->
+              <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+            </form>
+
+            <!-- 🚨 Alertas -->
+            <div id="alertaSucesso" class="alert alert-primary mt-3 d-none" role="alert">
+              ✅ Cadastro realizado com sucesso!
+            </div>
+
+            <div id="alertaErro" class="alert alert-danger mt-3 d-none" role="alert">
+              ⚠️ Preencha todos os campos obrigatórios e aceite os termos!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script para validação -->
+  <script>
+    const form = document.getElementById('formCadastro');
+    const alertaSucesso = document.getElementById('alertaSucesso');
+    const alertaErro = document.getElementById('alertaErro');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const termos = document.getElementById('aceito-termos').checked;
+
+      if (nome && email && telefone && mensagem && termos) {
+        alertaErro.classList.add('d-none');     // esconde erro
+        alertaSucesso.classList.remove('d-none'); // mostra sucesso
+        form.reset();
+
+        // faz o alerta sumir depois de 3 segundos
+        setTimeout(() => {
+          alertaSucesso.classList.add('d-none');
+        }, 3000);
+
+      } else {
+        alertaSucesso.classList.add('d-none');   // esconde sucesso
+        alertaErro.classList.remove('d-none');   // mostra erro
+
+        // faz o alerta sumir depois de 3 segundos
+        setTimeout(() => {
+          alertaErro.classList.add('d-none');
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+
+</html>
